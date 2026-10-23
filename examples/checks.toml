@@ -1,0 +1,9 @@
+[[checks]]
+name = "Two committed events survived"
+sql = "SELECT count(*) FROM events"
+expect = 2
+
+[[checks]]
+name = "The row committed in WAL survived"
+sql = "SELECT value FROM events WHERE id = 2"
+expect = "committed-in-wal"
